@@ -1548,11 +1548,10 @@ function goNext() {
   const fluidPlan = buildFluidPlan2(dtype, naVal, egfrVal, hfRisk, kVal);
 
   // --- 7. 3日プロトコル（溢水・腎不全リスク時は減量） ---
-  // 減量係数: hfSevere→0.5, hfCaution/kRestrict→0.625, CKD G3→0.75, 通常→1.0
+  // 減量係数: hfSevere→0.50(half maintenance), hfCaution/kRestrict/ckdCaution→0.75(three-quarter), 通常→1.00
   let volFactor = 1.0, volLabel = '通常量';
-  if (hfSevere) { volFactor = 0.50; volLabel = '重症心不全/溢水 → 50%に制限'; }
-  else if (hfCaution || kRestrict) { volFactor = 0.625; volLabel = '心不全リスク/高度腎障害 → 62.5%に制限（50〜75%中間値）'; }
-  else if (ckdCaution) { volFactor = 0.75; volLabel = 'CKD G3 → 75%に制限'; }
+  if (hfSevere) { volFactor = 0.50; volLabel = '重症心不全/溢水 → 50%に制限（half maintenance）'; }
+  else if (hfCaution || kRestrict || ckdCaution) { volFactor = 0.75; volLabel = '心不全リスク/腎機能障害 → 75%に制限（three-quarter maintenance）'; }
 
   const adjMnt = Math.round(mnt.adjusted * volFactor);
   const proto = avgDefMl !== null && mnt.adjusted !== null ? [
